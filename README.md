@@ -2,6 +2,8 @@
 
 Web app statica costruita con JavaScript e Web Audio API per generare:
 
+Demo live: `https://noise-lab.a80.it`
+
 - white noise
 - pink noise
 - brown noise
