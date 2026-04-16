@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Noise Lab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero card">
+        <div>
+          <p class="eyebrow">Web Audio API Playground</p>
+          <h1>Noise Lab</h1>
+          <p class="hero-copy">
+            Generatore avanzato di white, pink e brown noise con analyzer di spettro,
+            oscilloscope, preset, modulazioni e controlli rotativi custom.
+          </p>
+        </div>
+
+        <div class="hero-actions">
+          <button id="powerButton" class="button primary">Start Audio</button>
+          <button id="freezeButton" class="button ghost">Freeze Spectrum</button>
+          <button id="randomPresetButton" class="button ghost">Random Preset</button>
+        </div>
+
+        <div class="status-row">
+          <div class="status-pill">
+            <span>Engine</span>
+            <strong id="engineStatus">Idle</strong>
+          </div>
+          <div class="status-pill">
+            <span>Noise</span>
+            <strong id="currentNoiseType">Pink</strong>
+          </div>
+          <div class="status-pill">
+            <span>Timer</span>
+            <strong id="sleepTimerStatus">Off</strong>
+          </div>
+          <div class="status-pill">
+            <span>Peak</span>
+            <strong id="peakReadout">-inf dB</strong>
+          </div>
+        </div>
+      </header>
+
+      <main class="layout-grid">
+        <section class="card control-card">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Transport</p>
+              <h2>Noise Engine</h2>
+            </div>
+          </div>
+
+          <div class="segmented-group" id="noiseTypeGroup" aria-label="Noise type">
+            <button class="segmented-button is-active" data-noise-type="pink">Pink Noise</button>
+            <button class="segmented-button" data-noise-type="white">White Noise</button>
+            <button class="segmented-button" data-noise-type="brown">Brown Noise</button>
+          </div>
+
+          <div id="knobGrid" class="knob-grid"></div>
+
+          <div class="utility-grid">
+            <article class="mini-card">
+              <p class="mini-label">Sleep timer</p>
+              <div class="timer-actions" id="timerButtons">
+                <button class="chip is-active" data-minutes="0">Off</button>
+                <button class="chip" data-minutes="10">10m</button>
+                <button class="chip" data-minutes="20">20m</button>
+                <button class="chip" data-minutes="45">45m</button>
+              </div>
+              <p class="mini-copy">Fa un fade-out morbido allo scadere.</p>
+            </article>
+
+            <article class="mini-card">
+              <p class="mini-label">Contour</p>
+              <div class="toggle-row">
+                <button id="bypassFilterButton" class="chip">Filter Active</button>
+                <button id="softClipButton" class="chip">Soft Clip Off</button>
+              </div>
+              <p class="mini-copy">Per scolpire il rumore o renderlo piu compatto.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="card visual-card">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Visualization</p>
+              <h2>Spectrum + Waveform</h2>
+            </div>
+          </div>
+
+          <div class="canvas-stack">
+            <div class="canvas-panel">
+              <div class="panel-head">
+                <span>Spectrum Analyzer</span>
+                <span id="spectrumReadout">0 Hz - 0 dB</span>
+              </div>
+              <canvas id="spectrumCanvas" width="960" height="320"></canvas>
+            </div>
+
+            <div class="canvas-panel compact">
+              <div class="panel-head">
+                <span>Oscilloscope</span>
+                <span id="waveReadout">Stable</span>
+              </div>
+              <canvas id="scopeCanvas" width="960" height="180"></canvas>
+            </div>
+          </div>
+
+          <div class="meter-wrap">
+            <div class="meter-labels">
+              <span>L</span>
+              <span>R</span>
+            </div>
+            <div class="meter-columns">
+              <div class="meter-track"><div id="meterLeft" class="meter-fill"></div></div>
+              <div class="meter-track"><div id="meterRight" class="meter-fill"></div></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card preset-card">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Presets</p>
+              <h2>Scene Builder</h2>
+            </div>
+            <button id="resetPresetButton" class="button ghost">Reset Controls</button>
+          </div>
+
+          <div id="presetGrid" class="preset-grid"></div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
